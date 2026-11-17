@@ -20,7 +20,11 @@
     "check:production-licenses": "node scripts/check-production-licenses.mjs",
     "pack:ui": "pnpm --dir packages/ui pack",
     "verify": "pnpm lint && pnpm typecheck && pnpm test:components && pnpm build",
-    "verify:ci": "pnpm verify && pnpm test:consumers"
+    "verify:ci": "pnpm verify && pnpm test:consumers",
+    "build:storybook-css": "pnpm --filter @uvse/surfacekit exec tailwindcss -i ../../apps/storybook/storybook.styles.css -o ../../apps/storybook/storybook.utilities.css --minify",
+    "storybook": "pnpm build:packages && pnpm build:storybook-css && storybook dev -p 6006 --config-dir apps/storybook/.storybook --initial-path /?path=/story/uvse-surfacekit-introduction--overview",
+    "build-storybook": "pnpm build:packages && pnpm build:storybook-css && storybook build --config-dir apps/storybook/.storybook",
+    "test:storybook": "pnpm build:packages && pnpm build:storybook-css && vitest --config vitest.storybook.config.ts --run"
   },
   "devDependencies": {
     "@uvse/eslint-config": "workspace:*",
