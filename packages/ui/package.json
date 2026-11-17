@@ -1,0 +1,90 @@
+{
+  "name": "@uvse/surfacekit",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:css": "tailwindcss -i src/styles/globals.css -o dist/globals.css --minify",
+    "build:js": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json --resolve-full-paths --resolve-full-extension .js",
+    "validate:dist": "node scripts/validate-dist.mjs",
+    "dev": "concurrently --kill-others --names js,css \"pnpm run dev:js\" \"pnpm run dev:css\"",
+    "dev:alias": "tsc-alias -p tsconfig.build.json --resolve-full-paths --resolve-full-extension .js --watch",
+    "dev:css": "tailwindcss -i src/styles/globals.css -o dist/globals.css --minify --watch",
+    "dev:js": "concurrently --kill-others --names tsc,alias \"tsc -p tsconfig.build.json --watch --preserveWatchOutput\" \"pnpm run dev:alias\"",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "catalog:",
+    "@shadcn/react": "catalog:",
+    "class-variance-authority": "catalog:",
+    "clsx": "catalog:",
+    "cmdk": "catalog:",
+    "embla-carousel-react": "catalog:",
+    "input-otp": "catalog:",
+    "lucide-react": "catalog:",
+    "next-themes": "catalog:",
+    "react-day-picker": "catalog:",
+    "react-resizable-panels": "catalog:",
+    "recharts": "catalog:",
+    "tailwind-merge": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@uvse/eslint-config": "workspace:*",
+    "@uvse/typescript-config": "workspace:*",
+    "@tailwindcss/cli": "catalog:",
+    "@turbo/gen": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "concurrently": "catalog:",
+    "eslint": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "shadcn": "catalog:",
+    "tailwindcss": "catalog:",
+    "tsc-alias": "catalog:",
+    "tw-animate-css": "catalog:",
+    "typescript": "catalog:"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "USAGE.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./globals.css": "./dist/globals.css",
+    "./lib/*": {
+      "types": "./dist/lib/*.d.ts",
+      "import": "./dist/lib/*.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.d.ts",
+      "import": "./dist/components/*/index.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns/index.d.ts",
+      "import": "./dist/patterns/index.js"
+    },
+    "./patterns/*": {
+      "types": "./dist/patterns/*/index.d.ts",
+      "import": "./dist/patterns/*/index.js"
+    },
+    "./hooks/*": {
+      "types": "./dist/hooks/*.d.ts",
+      "import": "./dist/hooks/*.js"
+    }
+  }
+}
