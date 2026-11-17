@@ -41,6 +41,18 @@ corepack pnpm test:consumers
 
 `pnpm verify:ci` covers the package gates plus installed-tarball consumers. Before merging, validate the actual CI results on this branch and inspect package exports. The upstream project had a more extensive Storybook/visual pipeline; the UVSE version needs an explicitly restored showcase before claiming parity for those gates.
 
+## Storybook visual review
+
+The migration also ports the 73 component/pattern stories and theme-decorator tests into `apps/storybook`. The showcase now has a separate UVSE-neutral introduction, without upstream marketing fonts/images. Run:
+
+```bash
+corepack pnpm storybook
+corepack pnpm build-storybook
+corepack pnpm test:storybook
+```
+
+The static build and browser accessibility stories are **not yet verified** on the target repository. A passing code import alone is not production acceptance.
+
 ## Consumer API (pending release)
 
 ```tsx

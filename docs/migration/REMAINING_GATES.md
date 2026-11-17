@@ -1,14 +1,26 @@
-# UVSE SurfaceKit remaining acceptance gates
+# UVSE SurfaceKit outstanding acceptance gates
 
-- [ ] Install exact pnpm lockfile and verify dependencies without overrides that mask security defects.
-- [ ] Run `pnpm lint`, `pnpm typecheck`, `pnpm test:components` and `pnpm build` successfully.
-- [ ] Pack the distributable and verify compiled ESM, declarations, CSS and public subpath exports.
-- [ ] Run Next.js 16 and Vite 8 clean-consumer SSR, hydration, theme and React-singleton tests.
-- [ ] Restore or redesign Storybook and component demo catalog using UVSE-neutral content.
-- [ ] Re-establish accessibility, keyboard/focus and responsive tests for components and stories.
-- [ ] Restore/recreate visual regression baselines based on UVSE screenshots (do not reuse old-brand binaries blindly).
-- [ ] Add clean Astro/Starlight React-island consumer: SSR, client hydration, portal and theme behavior.
-- [ ] Validate token ownership against actual UVSE requirements before replacing defaults.
-- [ ] Verify historical branding and references in imported source. Keep licensing notices.
-- [ ] Resolve dependency audit issues and complete release policy/branch-protection checks.
-- [ ] Perform separate, explicitly requested integration into consuming apps. This branch does **not** modify `uvse` or `uvse-web`.
+## Imported in this feature branch
+
+- [x] Upstream 61 components and 12 patterns with source and unit tests.
+- [x] Root and package manifests, scripts, styles, TS/ESLint configs.
+- [x] Next.js/Vite clean-consumer test fixtures.
+- [x] 73 component/pattern Storybook stories, neutral introduction and theme decorator.
+- [x] LICENSE, NOTICE and THIRD_PARTY_NOTICES preserved.
+- [x] Package namespace changed to `@uvse/surfacekit`.
+
+## Pending independent verification
+
+- [ ] Install using frozen lockfile.
+- [ ] Run `pnpm contract:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:components` and `pnpm build`.
+- [ ] Run `pnpm test:consumers` against clean Next.js 16/Vite 8 installed tarball consumers.
+- [ ] Run `pnpm build-storybook` and `pnpm test:storybook`.
+- [ ] Approve keyboard/focus, accessibility, responsive and visual baseline behavior.
+- [ ] Implement and verify an Astro/Starlight consumer before claiming Astro support.
+- [ ] Review UVSE color/tokens and app-independent branding.
+- [ ] Run dependency audit, license checks and determine whether a private immutable release can be published.
+- [ ] Confirm GitHub Actions is enabled/configured: feature branch attempts currently have zero jobs and `startup_failure`.
+- [ ] Conduct independent review and approve merge into `uvse-surfacekit/main`.
+- [ ] Test actual downstream integration only after separate authorization; this branch does not modify `uvse` or `uvse-web`.
+
+**Current state:** Imported and committed to feature branch; acceptance unverified.
