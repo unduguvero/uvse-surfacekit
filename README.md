@@ -1,55 +1,58 @@
 # UVSE SurfaceKit
 
-**UVSE SurfaceKit** is the planned shared web user-interface library for the **Undugu Vero** platform. It will provide reusable components, design tokens, and interaction patterns for `uvse-web`.
+UVSE SurfaceKit is an independent, reusable **React web component and enterprise-pattern library** for the Undugu Vero Social Ecosystem. Its published package identity is `@uvse/surfacekit`; the repository is `miannilisso/uvse-surfacekit`.
 
-> **Status:** Initial repository setup. The component library, build tooling, and published packages have not been implemented yet.
+## Migration status
 
-## Purpose
+This feature branch imports the source for **61 components and 12 enterprise patterns** from the private upstream `miannilisso/surfacekit` repository at commit `db22aad33810fb8e1f3448ffbaeea5d50b6de491`. It also brings over colocated unit tests, reusable styles, build scripts, license notices, and the clean Next.js/Vite consumer fixtures. Source-derived counts are not acceptance results. **Build, test, browser and consumer verification is pending until CI runs.**
 
-SurfaceKit will help the web application maintain a consistent, accessible interface while keeping reusable presentation code separate from application-specific business logic.
+The upstream Next.js marketing/showcase application, Storybook demo application, binary font/image assets and visual-snapshot baselines have **not** been copied in this first package-focused migration. No Astro compatibility is claimed until a standalone Astro/Starlight consumer has been created and verified.
 
-### Planned scope
+## Architecture and scope
 
-- **Design foundations:** colors, typography, spacing, radius, shadows, and themes.
-- **UI components:** buttons, inputs, forms, navigation, dialogs, tables, and feedback states.
-- **Accessibility:** keyboard interaction, focus management, semantic markup, and contrast checks.
-- **Documentation:** component examples, usage guidance, and visual testing.
-- **Integration:** a versioned library consumed by `uvse-web` without coupling it to backend APIs.
+- UI library: `packages/ui` (components, patterns, hooks, styles, package exports).
+- Workspace lint and TypeScript configurations: `packages/eslint-config` and `packages/typescript-config`.
+- Clean consumer fixtures: `tests/consumers` (React 19, Next.js 16, Vite).
+- External app owners supply routing, authentication, tenants, role permissions, finance, data fetching and secrets. UI-level permission gates are only presentation affordances.
+- The mobile design system remains `uvse-nativekit`; this browser React package is not a React Native library.
 
-## Project workspace
+**Explicit scope:** Only this repository is being changed. `uvse`, `uvse-web`, `uvse-api`, and other repositories are unchanged.
 
-This repository is an independent Git repository within a local multi-root VS Code workspace:
+## Local development
 
-```text
-~/Projects/undugu-vero/
-├── uvse-api/           # FastAPI backend
-├── uvse-web/           # Web application and primary UI consumer
-├── uvse-mobile/        # Mobile application
-├── undugufcms/         # Existing Django backend
-├── uvse-surfacekit/    # Shared web UI library (this repository)
-└── undugu-vero.code-workspace
+Use Node 24 and pnpm 12.9.1. From this repository root:
+
+```bash
+corepack enable
+corepack pnpm install --frozen-lockfile
+corepack pnpm lint
+corepack pnpm typecheck
+corepack pnpm test:components
+corepack pnpm build
+corepack pnpm pack:ui
 ```
 
-## Proposed technology
+Clean, installed-tarball Next.js/Vite SSR/hydration checks (requires Playwright Chromium installed):
 
-The intended starting point is **TypeScript + React**, with styling and build choices aligned to the existing `uvse-web` repository. Package structure, component tooling, and release conventions will be agreed before scaffolding; they are not yet installed.
+```bash
+corepack pnpm exec playwright install chromium
+corepack pnpm test:consumers
+```
 
-## Development principles
+`pnpm verify:ci` covers the package gates plus installed-tarball consumers. Before merging, validate the actual CI results on this branch and inspect package exports. The upstream project had a more extensive Storybook/visual pipeline; the UVSE version needs an explicitly restored showcase before claiming parity for those gates.
 
-1. Keep components reusable, accessible, and independently testable.
-2. Separate presentation from authentication, network requests, and business rules.
-3. Make design tokens and public component APIs explicit and versioned.
-4. Document components and validate changes before integration into `uvse-web`.
-5. Use pull requests and review dependency impact before major API changes.
+## Consumer API (pending release)
 
-## Next steps
+```tsx
+import { Button } from "@uvse/surfacekit/components/button"
+import { Card } from "@uvse/surfacekit/components/card"
+import "@uvse/surfacekit/globals.css"
+```
 
-- [ ] Establish the package layout and development tooling.
-- [ ] Define initial design tokens and theme conventions.
-- [ ] Build and document a small foundational component set.
-- [ ] Add unit, accessibility, and visual regression tests.
-- [ ] Integrate the first released components into `uvse-web`.
+Use only exported package paths. The CSS is precompiled; the consuming app owns its fonts and may override semantic tokens. Keep React and React DOM on a single compatible React 19 instance.
 
-## Repository status
+See `packages/ui/USAGE.md`, `docs/migration/SOURCE_PROVENANCE.md`, `docs/migration/REMAINING_GATES.md`, and `docs/history/ORIGINAL_UVSE_README.md`.
 
-This README establishes the repository's purpose and is suitable as the **first Git commit**. There is no package to install or build yet.
+## License and attribution
+
+The imported source is Apache-2.0 licensed. The original `LICENSE`, `NOTICE`, package NOTICE, and `THIRD_PARTY_NOTICES.md` are intentionally retained. The package namespace change does not remove upstream copyright or third-party notices.

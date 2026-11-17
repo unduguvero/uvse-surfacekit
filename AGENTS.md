@@ -1,0 +1,3 @@
+# UVSE SurfaceKit agent instructions
+
+Operate only inside this repository. Do not edit or commit changes to `uvse`, `uvse-web`, or other UVSE repositories unless explicitly requested in a separate task. Preserve LICENSE, NOTICE and third-party credits. Keep reusable UI decoupled from authentication, FastAPI, finance, and tenancy. Use the package's public exports. Update source, behavioral tests and public contracts together. Never claim CI or browser acceptance without actual job evidence. Preserve React/SSR compatibility; test both Next and Vite consumers and add an Astro consumer before claiming Astro support.
