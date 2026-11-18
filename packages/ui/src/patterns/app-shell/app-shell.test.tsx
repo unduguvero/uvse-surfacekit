@@ -321,6 +321,8 @@ describe("AppShell", () => {
       overflowY: "hidden",
     })
     unmount()
-    expect(document.body.style.overflow).toBe("")
+    // Scroll-lock cleanup may complete asynchronously after the portal unmounts.
+    // Do not clear document.body styles manually: another modal may own the lock.
+    await waitFor(() => expect(document.body.style.overflow).toBe(""))
   })
 })
