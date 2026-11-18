@@ -11,7 +11,7 @@ GitHub Actions is currently unavailable for account reasons. **Do not treat miss
 - Package build, TypeScript and ESLint: passed.
 - Storybook production build: passed.
 
-These observations were supplied from the original feature branch before the current dependency upgrades.
+The preceding baseline observations were supplied from the original feature branch before the current dependency upgrades. Newer evidence from 2026-11-18 confirms **306/306 Storybook tests** on the maintenance branch and **five passing Astro/Starlight checks**. The full refreshed dependency/consumer and release gate remains pending.
 
 ## Acceptance on the maintenance branch
 
@@ -32,7 +32,7 @@ git diff --check
 
 Also review responsive Storybook screens, keyboard navigation, focus restoration, token overrides, dark mode and color contrast. Investigate React console warnings rather than hiding them.
 
-Record the resulting commit, package versions and test summaries in a pull request. An Astro fixture committed to the repository is **not** evidence of a passing Astro test. After the full suite is green, the follow-up PR can be merged manually; no GitHub Actions workaround is required.
+Record the resulting commit, package versions and test summaries in a pull request. The Astro/Starlight fixture **did pass locally on 2026-11-18**, with five checks covering SSR, unobstructed sidebar layout, React hydration, semantic themes and Dialog portal behavior. Repeat it after changes. After the full suite is green, the follow-up PR can be merged manually; no GitHub Actions workaround is required.
 
 ## Playwright browser installation after upgrades
 

@@ -5,7 +5,7 @@
 - **Package:** `@uvse/surfacekit`
 - **Repository:** `miannilisso/uvse-surfacekit`
 - **Stack:** React 19, TypeScript, Tailwind CSS v4, Base UI, Vitest and Storybook
-- **Consumers:** Next.js and Vite verified locally; Astro + Starlight fixture implemented, pending execution
+- **Consumers:** Next.js and Vite verified locally; Astro + Starlight clean-tarball consumer verified locally on 2026-11-18
 - **Boundaries:** Browser React UI only. Authentication, permissions, domain state, and finance are owned by consuming applications; React Native is managed independently.
 
 All work here is restricted to this repository. No files in `uvse`, `uvse-web` or other repositories are modified.
@@ -37,10 +37,10 @@ corepack pnpm storybook
 | Next.js / Vite installed-tarball checks | `pnpm test:consumers` | Last locally confirmed: 12 tests passed |
 | Storybook browser/accessibility tests | `pnpm test:storybook` | Last locally confirmed: 306 tests passed |
 | Storybook production output | `pnpm build-storybook` | Last locally confirmed: passed |
-| Astro 7 / Starlight isolated consumer | `pnpm test:astro` | Implemented; **not yet run** |
+| Astro 7 / Starlight isolated consumer | `pnpm test:astro` | **Passed locally 2026-11-18** (5 checks; Astro 7.4.12, Starlight 0.43.1) |
 | Combined local verification | `pnpm verify:local` | Requires browser/network |
 
-The 530 passed tests above were reported from local execution before the current dependency-refresh branch. **They are not a validation of the new dependency versions.** Do not merge the refresh until the lockfile and full suite pass again.
+The 530-test baseline was established on the original merged foundation. On the refreshed dependency branch, Storybook passed **306/306** and the isolated Astro/Starlight fixture passed all five checks on 2026-11-18. **Next.js/Vite consumer tests, final dependency lockfile, licensing/attribution and other release checks still need complete local confirmation before merging PR #2.**
 
 ## Public imports
 

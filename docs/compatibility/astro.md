@@ -33,7 +33,7 @@ The runner:
 6. Verifies the Starlight sidebar does not overlap the React island, then checks `client:load` hydration, button state, dark-theme tokens, portaled Dialog rendering, Escape dismissal and absence of browser errors.
 7. Removes its temporary fixture.
 
-Network access is required for the isolated package installation. The suite **has not yet been executed successfully** on this maintenance branch; do not label Astro support verified before recording a passing run.
+Network access is required for the isolated package installation. The suite **passed locally on 2026-11-18**, reporting all five checks successful with Astro 7.4.12, @astrojs/react 7.1.9, Starlight 0.43.1 and React 19.3.1. This verifies the specified isolated fixture, not every Astro version or downstream application.
 
 ## Host-app requirements
 
@@ -47,4 +47,4 @@ Do not create a UVSE auth control center, public documentation deployment, or ap
 
 Starlight uses cascade layers for its layout and navigation, while SurfaceKit exports precompiled Tailwind v4 CSS with its own reset and utilities. Importing SurfaceKit CSS directly into a Starlight MDX page without Starlight's Tailwind compatibility layer can make the navigation sidebar cover interactive React controls. The fixture follows [Starlight's documented Tailwind setup](https://starlight.astro.build/guides/css-and-tailwind/): `@astrojs/starlight-tailwind`, the Tailwind v4 Vite plugin, and a compatibility stylesheet under `src/styles/starlight-tailwind.css` registered via `customCss`.
 
-The original `@uvse/surfacekit/globals.css` import remains intact in the MDX page: the test still consumes the actual compiled tarball. The browser gate includes a hit-test at the center of the counter button and rejects layouts where the Starlight sidebar intercepts pointer events. Do **not** use Playwright `force: true`, hide Starlight navigation, or disable pointer events to bypass a genuine layout regression. The compatibility implementation requires a fresh local `pnpm test:astro` run before it is considered verified.
+The original `@uvse/surfacekit/globals.css` import remains intact in the MDX page: the test still consumes the actual compiled tarball. The browser gate includes a hit-test at the center of the counter button and rejects layouts where the Starlight sidebar intercepts pointer events. Do **not** use Playwright `force: true`, hide Starlight navigation, or disable pointer events to bypass a genuine layout regression. The compatibility implementation passed `pnpm test:astro` locally on 2026-11-18; repeat that check after dependency or stylesheet changes.
