@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
@@ -42,7 +42,8 @@ describe("Select", () => {
     await user.click(trigger)
     await user.keyboard("{ArrowDown}{Enter}")
     expect(trigger).toHaveTextContent("enterprise")
-    expect(trigger).toHaveFocus()
+    // Base UI may restore focus after the selection/close transition completes.
+    await waitFor(() => expect(trigger).toHaveFocus())
   })
 
   it("composes group labels, separators, and disabled items", async () => {
