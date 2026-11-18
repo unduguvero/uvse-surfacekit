@@ -11,6 +11,7 @@ The project uses one root pnpm workspace catalog to keep React, Storybook, Vite,
 | Vite | `8.3.8` |
 | Vitest, browser-playwright and coverage-v8 | `5.1.0` |
 | pnpm | `12.21.0` |
+| TypeScript (compatibility pin) | `6.0.3`; typescript-eslint 8.73.0 has peer range `<6.1.0` |
 | Astro isolated consumer | `7.4.12` |
 | @astrojs/react isolated consumer | `7.1.9` |
 | @astrojs/starlight isolated consumer | `0.43.1` |
@@ -28,7 +29,7 @@ corepack pnpm deps:outdated
 corepack pnpm deps:refresh
 ```
 
-`deps:refresh` uses `pnpm up -r --latest` to resolve current stable dist-tags, then verifies peer compatibility, a frozen reinstall, package build and all clean consumers. A failed check must be repaired before the lockfile is committed. **No force flags or broad peer-override workarounds are allowed.**
+`deps:refresh` uses `pnpm up -r --latest` to resolve current stable dist-tags, while a targeted TypeScript `6.0.3` workspace override prevents the unsupported TypeScript 7 major upgrade. It then regenerates the lockfile, asserts the compiler version, verifies peer compatibility, checks a frozen reinstall, and runs all package and framework consumers. Remove the override only when typescript-eslint officially declares TypeScript 7 compatibility and the complete suite passes. A failed check must be repaired before the lockfile is committed. **No force flags or broad peer-override workarounds are allowed.**
 
 Review `pnpm-workspace.yaml`, package manifests, the lockfile, `pnpm peers check`, supply-chain policy exemptions and the release notes of any major upgrades. Do not auto-upgrade from an untrusted registry mirror.
 

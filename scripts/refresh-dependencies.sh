@@ -7,6 +7,10 @@ cd "$ROOT"
 echo "[uvse] Updating workspace catalog and dependency manifest to registry stable dist-tags"
 pnpm up -r --latest
 
+echo "[uvse] Enforcing the compatible TypeScript 6.0.3 toolchain"
+pnpm install --no-frozen-lockfile
+node --input-type=module -e 'import ts from "typescript"; if (ts.version !== "6.0.3") { console.error("Unsupported TypeScript " + ts.version + "; expected 6.0.3"); process.exit(1) }'
+
 echo "[uvse] Checking peer dependency compatibility"
 pnpm peers check
 
