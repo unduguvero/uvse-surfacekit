@@ -29,7 +29,7 @@
     "test:astro": "pnpm build:packages && node tests/consumers/astro.mjs",
     "verify:local": "pnpm verify:ci && pnpm build-storybook && pnpm test:storybook && pnpm test:astro",
     "deps:outdated": "pnpm outdated -r",
-    "deps:refresh": "sh scripts/refresh-dependencies.sh"
+    "deps:refresh": "bash scripts/refresh-dependencies.sh"
   },
   "devDependencies": {
     "@uvse/eslint-config": "workspace:*",
