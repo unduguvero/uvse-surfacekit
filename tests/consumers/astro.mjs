@@ -109,8 +109,21 @@ async function main() {
 
   // The independent fixture deliberately uses an ephemeral lockfile.
   await command("pnpm", ["--config.minimum-release-age=0", "install", "--no-frozen-lockfile"], tempDir, 600_000)
-  await command("pnpm", ["exec", "astro", "build"], tempDir, 360_000)
-  const staticHtml = await readFile(path.join(tempDir, "dist/index.html"), "utf8")
+  const buildLog = await command("pnpm", ["exec", "astro", "build"], tempDir, 360_000)
+  const htmlPath = path.join(tempDir, "dist/index.html")
+  let staticHtml
+  try {
+    staticHtml = await readFile(htmlPath, "utf8")
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error
+    const output = await readdir(path.join(tempDir, "dist"), { recursive: true }).catch(() => [])
+    throw new Error(
+      "Starlight build did not create its expected homepage at dist/index.html. " +
+      "Generated files: " + JSON.stringify(output.slice(0, 60)) +
+      "\nAstro build log:\n" + buildLog.slice(-5000),
+      { cause: error }
+    )
+  }
   assert.match(staticHtml, /UVSE React island/)
   checks.push("Starlight static generation and React SSR")
 

@@ -8,6 +8,7 @@ The isolated consumer fixture in `tests/consumers/fixtures/astro` tests a compil
 - `@astrojs/react` `7.1.9`
 - `@astrojs/starlight` `0.43.1`
 - React and React DOM `19.3.1`
+- Starlight Content Layer collection registered in `src/content.config.ts` using `docsLoader()` and `docsSchema()`
 
 All are exact-version dependencies in the isolated fixture to keep the acceptance reproducible. Upgrade them deliberately and re-run the suite.
 
@@ -25,7 +26,7 @@ The runner:
 1. Builds `packages/ui` and packs the distributable.
 2. Copies the Starlight fixture into an isolated temporary directory, outside the workspace.
 3. Installs published framework dependencies and the packed UI tarball.
-4. Produces a static Starlight build and checks the server-generated HTML.
+4. Loads the registered Starlight docs collection, produces a static site, and checks the generated `dist/index.html` homepage. If it is absent, the runner reports generated files and build output.
 5. Starts Astro's preview server and runs Chromium.
 6. Verifies `client:load` React hydration, button state, dark-theme tokens, portaled Dialog rendering, Escape dismissal and absence of browser errors.
 7. Removes its temporary fixture.
