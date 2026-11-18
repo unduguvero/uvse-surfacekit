@@ -1,0 +1,3 @@
+{
+  "extends": "@uvse/typescript-config/base.json"
+}

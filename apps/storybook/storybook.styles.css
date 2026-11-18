@@ -1,0 +1,5 @@
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@reference "tailwindcss/theme.css";
+@reference "../../packages/ui/src/styles/theme.css";
+@source "./stories/**/*.{ts,tsx}";
+@source "./.storybook/**/*.{ts,tsx}";

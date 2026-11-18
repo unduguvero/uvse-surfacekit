@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-rhea",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@uvse/surfacekit/components",
+    "utils": "@uvse/surfacekit/lib/utils",
+    "hooks": "@uvse/surfacekit/hooks",
+    "lib": "@uvse/surfacekit/lib",
+    "ui": "@uvse/surfacekit/components"
+  },
+  "rtl": true,
+  "menuColor": "default",
+  "menuAccent": "subtle"
+}

@@ -1,0 +1,45 @@
+name: SurfaceKit package verification
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Enable pinned pnpm
+        run: |
+          corepack enable
+          corepack pnpm --version
+      - name: Install frozen dependencies
+        run: corepack pnpm install --frozen-lockfile
+      - name: Validate module contracts
+        run: corepack pnpm contract:check
+      - name: Lint and typecheck
+        run: |
+          corepack pnpm lint
+          corepack pnpm typecheck
+      - name: Component unit tests
+        run: corepack pnpm test:components
+      - name: Build and validate package
+        run: corepack pnpm build
+      - name: Validate distributable tarball
+        run: corepack pnpm pack:ui
+      - name: Install browser
+        run: corepack pnpm exec playwright install --with-deps chromium
+      - name: Clean Next.js and Vite acceptance
+        run: corepack pnpm test:consumers
+      - name: Build standalone Storybook
+        run: corepack pnpm build-storybook
+      - name: Storybook browser interactions
+        run: corepack pnpm test:storybook
