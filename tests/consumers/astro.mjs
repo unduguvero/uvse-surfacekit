@@ -145,7 +145,9 @@ async function main() {
   assert.match(html, /UVSE React island/)
 
   browser = await chromium.launch({ headless: true })
-  const page = await browser.newPage()
+  // Verify the default desktop docs layout instead of hiding a blocked
+  // click with force:true. The Starlight sidebar must not cover the island.
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   const errors = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto(url)
@@ -153,7 +155,25 @@ async function main() {
   await probe.waitFor()
   const before = await probe.evaluate((element) => getComputedStyle(element).backgroundColor)
 
-  await page.getByRole("button", { name: "Count: 0" }).click()
+  const counter = page.getByRole("button", { name: "Count: 0" })
+  await counter.waitFor()
+  const hitTest = await counter.evaluate((button) => {
+    const bounds = button.getBoundingClientRect()
+    const centerX = bounds.left + bounds.width / 2
+    const centerY = bounds.top + bounds.height / 2
+    const target = document.elementFromPoint(centerX, centerY)
+    return {
+      clickable: target !== null && (button === target || button.contains(target)),
+      blocker: target?.outerHTML.slice(0, 500) ?? null,
+      bounds: { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height },
+    }
+  })
+  assert(
+    hitTest.clickable,
+    "Starlight layout overlaps the SurfaceKit React island: " + JSON.stringify(hitTest)
+  )
+  checks.push("Starlight sidebar does not intercept component interaction")
+  await counter.click()
   await page.getByRole("button", { name: "Count: 1" }).waitFor()
   checks.push("React client:load hydration and interaction")
 

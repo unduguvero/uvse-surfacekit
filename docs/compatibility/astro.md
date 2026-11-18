@@ -8,6 +8,8 @@ The isolated consumer fixture in `tests/consumers/fixtures/astro` tests a compil
 - `@astrojs/react` `7.1.9`
 - `@astrojs/starlight` `0.43.1`
 - React and React DOM `19.3.1`
+- Starlight Tailwind compatibility `@astrojs/starlight-tailwind` `5.0.0`
+- Tailwind CSS + `@tailwindcss/vite` `4.3.5` (isolated fixture only)
 - Starlight Content Layer collection registered in `src/content.config.ts` using `docsLoader()` and `docsSchema()`
 
 All are exact-version dependencies in the isolated fixture to keep the acceptance reproducible. Upgrade them deliberately and re-run the suite.
@@ -28,7 +30,7 @@ The runner:
 3. Installs published framework dependencies and the packed UI tarball.
 4. Loads the registered Starlight docs collection, produces a static site, and checks the generated `dist/index.html` homepage. If it is absent, the runner reports generated files and build output.
 5. Starts Astro's preview server and runs Chromium.
-6. Verifies `client:load` React hydration, button state, dark-theme tokens, portaled Dialog rendering, Escape dismissal and absence of browser errors.
+6. Verifies the Starlight sidebar does not overlap the React island, then checks `client:load` hydration, button state, dark-theme tokens, portaled Dialog rendering, Escape dismissal and absence of browser errors.
 7. Removes its temporary fixture.
 
 Network access is required for the isolated package installation. The suite **has not yet been executed successfully** on this maintenance branch; do not label Astro support verified before recording a passing run.
@@ -40,3 +42,9 @@ In Astro, install `astro`, `@astrojs/react`, `react`, and `react-dom`, add the R
 React portal content is rendered under `document.body`. Keep the semantic theme on the document root (e.g. `document.documentElement.classList.toggle("dark", true)`) so portaled content sees the same tokens.
 
 Do not create a UVSE auth control center, public documentation deployment, or app integration in this repository.
+
+## Coexisting with Starlight CSS
+
+Starlight uses cascade layers for its layout and navigation, while SurfaceKit exports precompiled Tailwind v4 CSS with its own reset and utilities. Importing SurfaceKit CSS directly into a Starlight MDX page without Starlight's Tailwind compatibility layer can make the navigation sidebar cover interactive React controls. The fixture follows [Starlight's documented Tailwind setup](https://starlight.astro.build/guides/css-and-tailwind/): `@astrojs/starlight-tailwind`, the Tailwind v4 Vite plugin, and a compatibility stylesheet under `src/styles/starlight-tailwind.css` registered via `customCss`.
+
+The original `@uvse/surfacekit/globals.css` import remains intact in the MDX page: the test still consumes the actual compiled tarball. The browser gate includes a hit-test at the center of the counter button and rejects layouts where the Starlight sidebar intercepts pointer events. Do **not** use Playwright `force: true`, hide Starlight navigation, or disable pointer events to bypass a genuine layout regression. The compatibility implementation requires a fresh local `pnpm test:astro` run before it is considered verified.
