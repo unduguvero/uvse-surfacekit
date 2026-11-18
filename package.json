@@ -30,7 +30,9 @@
     "verify:local": "pnpm browsers:install && pnpm verify:ci && pnpm build-storybook && pnpm test:storybook && pnpm test:astro",
     "deps:outdated": "pnpm outdated -r",
     "deps:refresh": "bash scripts/refresh-dependencies.sh",
-    "browsers:install": "playwright install chromium"
+    "browsers:install": "playwright install chromium",
+    "generate:attributions": "node scripts/generate-third-party-attributions.mjs",
+    "licenses:propose": "node scripts/propose-production-license-policy.mjs"
   },
   "devDependencies": {
     "@uvse/eslint-config": "workspace:*",

@@ -11,6 +11,7 @@ There is **no automatically approved publication**. GitHub Actions is intentiona
 - [ ] Astro/Starlight tarball fixture passes, including SSR/hydration/portals/theme behavior
 - [ ] Check accessibility and keyboard interactions manually at mobile, tablet and desktop widths
 - [ ] Review dependency audit, peer versions and provenance; preserve LICENSE, NOTICE and THIRD_PARTY_NOTICES
+- [ ] Use `pnpm licenses:propose` to inspect every production dependency addition/removal and any new composite license expression; explicitly review and approve the canonical license policy, then regenerate notices with `pnpm generate:attributions` and rerun both legal checks
 - [ ] Review and freeze the exact package tarball and SHA-256 digest, release notes and rollback instructions
 - [ ] Approve the release and downstream integration explicitly
 

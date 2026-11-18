@@ -55,3 +55,27 @@ Native Accordion and Collapsible trigger buttons now use the standard HTML `disa
 ## Browser binary synchronization
 
 The version of `@playwright/test` in the refreshed workspace dictates which Chromium headless-shell binary is required. `pnpm install` installs JavaScript packages, not the Playwright browsers. The refresh script now runs `pnpm browsers:install` immediately after dependency/lockfile validation and before SSR, Next/Vite, Storybook and Astro tests. If you change Playwright manually, rerun the browser installation prior to consumer tests.
+
+## Exact production license approvals after a dependency refresh
+
+The exact-version production license policy is `config/production-license-policy.json`. It deliberately fails when a dependency's version or license expression differs from the previously approved inventory; never silence the failure with a wildcard or broad `allowedExpressions` entry. The new `licenses:propose` command produces a **candidate only**, without changing the approved policy:
+
+```bash
+corepack pnpm licenses:propose
+# Read the package/version additions, removals and changed SPDX expressions.
+git diff --no-index config/production-license-policy.json config/production-license-policy.proposed.json || true
+```
+
+Review every new/changed production package against its upstream SPDX metadata, installed license text and transitive notices. In particular, the upgraded `victory-vendor@37.4.1` reports `MIT AND ISC AND BSD-3-Clause` in the current dependency list, which was **not** present in the old approval. Investigate upstream terms and attribution carefully before adding that composite expression. If any package is not approved, pin it back or remove it instead of changing the policy.
+
+Only after review, promote the candidate and regenerate notices using the installed production graph:
+
+```bash
+cp config/production-license-policy.proposed.json config/production-license-policy.json
+corepack pnpm check:production-licenses
+corepack pnpm generate:attributions
+corepack pnpm check:attributions
+# Inspect changed license/notice text and include only approved files in the commit.
+```
+
+The generated proposal file is not a license approval and should not be merged in place of the canonical policy. Do not delete pre-existing repository `LICENSE` and `NOTICE` records. Retain legal attribution in `THIRD_PARTY_NOTICES.md`.
