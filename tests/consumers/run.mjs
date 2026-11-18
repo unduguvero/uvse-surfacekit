@@ -26,14 +26,14 @@ const fixtureSource = path.join(
 )
 const packageRoot = path.join(repositoryRoot, "packages/ui")
 const version = {
-  react: "19.3.0",
-  "react-dom": "19.3.0",
-  "@types/react": "19.3.0",
-  "@types/react-dom": "19.3.0",
+  react: "19.3.1",
+  "react-dom": "19.3.1",
+  "@types/react": "19.3.1",
+  "@types/react-dom": "19.3.1",
   "@types/node": "20.19.43",
   typescript: "6.0.3",
   next: "16.3.8",
-  vite: "8.3.2",
+  vite: "8.3.8",
 }
 const commands = []
 const activeChildren = new Set()
