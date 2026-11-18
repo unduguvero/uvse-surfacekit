@@ -7,6 +7,7 @@ The project uses one root pnpm workspace catalog to keep React, Storybook, Vite,
 | Cohort | Target |
 | --- | --- |
 | React and React DOM | `19.3.1` |
+| Base UI React | `1.9.0` (native disabled buttons for Accordion/Collapsible) |
 | Storybook core, React-Vite, a11y and Vitest addon | `10.6.7` |
 | Vite | `8.3.8` |
 | Vitest, browser-playwright and coverage-v8 | `5.1.0` |
@@ -46,3 +47,7 @@ The `git add` arguments are a minimum: include any other package manifests actua
 ## Why this step remains local
 
 This assistant can commit source changes via the connected GitHub repository, but it cannot run pnpm/npm against private repository contents on your Ubuntu workstation or regenerate an authenticated lockfile in that environment. The dependency refresh is therefore a **real staged version update, not yet a completed verified installation**.
+
+## Base UI 1.9 disabled trigger transition
+
+Native Accordion and Collapsible trigger buttons now use the standard HTML `disabled` attribute rather than requiring `aria-disabled="true"`. Tests assert `.toBeDisabled()` and the accordion trigger retains native, `data-disabled`, and legacy ARIA styling selectors. Modal scroll-restoration tests wait for cleanup after React unmount without mutating global styles. Verify all three regressions on the refreshed dependency installation before merging PR #2.
