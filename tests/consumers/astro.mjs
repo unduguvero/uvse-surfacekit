@@ -131,7 +131,9 @@ async function main() {
   const output = { text: "" }
   preview = spawn("pnpm", ["exec", "astro", "preview", "--host", "127.0.0.1", "--port", String(port)], {
     cwd: tempDir,
-    env: env(),
+    // The harness owns preview's process lifetime. Astro otherwise detaches
+    // automatically when it detects a coding agent on Linux.
+    env: { ...env(), ASTRO_PREVIEW_BACKGROUND: "0" },
     stdio: ["ignore", "pipe", "pipe"],
     detached: process.platform !== "win32",
   })
