@@ -17,6 +17,9 @@ pnpm peers check
 echo "[uvse] Verifying frozen-lockfile reproducibility"
 pnpm install --frozen-lockfile
 
+echo "[uvse] Installing Chromium and its headless shell for the current Playwright version"
+pnpm browsers:install
+
 echo "[uvse] Building and verifying all existing consumers"
 pnpm verify:ci
 pnpm build-storybook

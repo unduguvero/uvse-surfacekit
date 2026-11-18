@@ -27,9 +27,10 @@
     "test:storybook": "pnpm build:packages && pnpm build:storybook-css && vitest --config vitest.storybook.config.ts --run",
     "contract:check": "node scripts/verify-contracts.mjs",
     "test:astro": "pnpm build:packages && node tests/consumers/astro.mjs",
-    "verify:local": "pnpm verify:ci && pnpm build-storybook && pnpm test:storybook && pnpm test:astro",
+    "verify:local": "pnpm browsers:install && pnpm verify:ci && pnpm build-storybook && pnpm test:storybook && pnpm test:astro",
     "deps:outdated": "pnpm outdated -r",
-    "deps:refresh": "bash scripts/refresh-dependencies.sh"
+    "deps:refresh": "bash scripts/refresh-dependencies.sh",
+    "browsers:install": "playwright install chromium"
   },
   "devDependencies": {
     "@uvse/eslint-config": "workspace:*",

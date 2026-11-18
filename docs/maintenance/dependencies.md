@@ -51,3 +51,7 @@ This assistant can commit source changes via the connected GitHub repository, bu
 ## Base UI 1.9 disabled trigger transition
 
 Native Accordion and Collapsible trigger buttons now use the standard HTML `disabled` attribute rather than requiring `aria-disabled="true"`. Tests assert `.toBeDisabled()` and the accordion trigger retains native, `data-disabled`, and legacy ARIA styling selectors. Modal scroll-restoration tests wait for cleanup after React unmount without mutating global styles. Verify all three regressions on the refreshed dependency installation before merging PR #2.
+
+## Browser binary synchronization
+
+The version of `@playwright/test` in the refreshed workspace dictates which Chromium headless-shell binary is required. `pnpm install` installs JavaScript packages, not the Playwright browsers. The refresh script now runs `pnpm browsers:install` immediately after dependency/lockfile validation and before SSR, Next/Vite, Storybook and Astro tests. If you change Playwright manually, rerun the browser installation prior to consumer tests.

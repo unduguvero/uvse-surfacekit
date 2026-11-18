@@ -19,11 +19,11 @@ These observations were supplied from the original feature branch before the cur
 corepack enable
 corepack pnpm install --no-frozen-lockfile
 corepack pnpm install --frozen-lockfile
+corepack pnpm browsers:install # downloads the version-matched Chromium/headless shell
 corepack pnpm contract:check
 corepack pnpm verify:ci
 corepack pnpm build-storybook
 corepack pnpm test:storybook
-corepack pnpm exec playwright install chromium
 corepack pnpm test:astro
 corepack pnpm check:production-licenses
 corepack pnpm check:attributions
@@ -33,3 +33,7 @@ git diff --check
 Also review responsive Storybook screens, keyboard navigation, focus restoration, token overrides, dark mode and color contrast. Investigate React console warnings rather than hiding them.
 
 Record the resulting commit, package versions and test summaries in a pull request. An Astro fixture committed to the repository is **not** evidence of a passing Astro test. After the full suite is green, the follow-up PR can be merged manually; no GitHub Actions workaround is required.
+
+## Playwright browser installation after upgrades
+
+Playwright downloads browser binaries independently of `pnpm install`. An upgraded `@playwright/test` may require a different Chromium headless-shell build. If clean-consumer or Storybook browser tests show `browserType.launch: Executable doesn't exist`, run `corepack pnpm browsers:install` first, then repeat the tests. This installs the Chromium version matched to the current package. Do **not** weaken SSR diagnostics or delete failing assertions to work around a missing browser executable. On Ubuntu, if the browser reports missing system libraries, install the documented Linux dependencies separately using `corepack pnpm exec playwright install-deps chromium` with appropriate system permissions.
