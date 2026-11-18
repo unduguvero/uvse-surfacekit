@@ -36,7 +36,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex min-w-0 flex-1 items-start justify-between gap-3 border border-transparent p-4 text-start text-sm font-medium wrap-break-word transition-all outline-none hover:underline aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground sm:gap-6",
+          "group/accordion-trigger relative flex min-w-0 flex-1 items-start justify-between gap-3 border border-transparent p-4 text-start text-sm font-medium wrap-break-word transition-all outline-none hover:underline disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground sm:gap-6",
           className
         )}
         {...props}

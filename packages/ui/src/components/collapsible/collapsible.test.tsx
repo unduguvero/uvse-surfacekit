@@ -40,7 +40,7 @@ describe("Collapsible", () => {
     )
     const trigger = screen.getByRole("button", { name: "Details" })
     await user.click(trigger)
-    expect(trigger).toHaveAttribute("aria-disabled", "true")
+    expect(trigger).toBeDisabled()
     expect(trigger).toHaveAttribute("aria-expanded", "false")
   })
 })

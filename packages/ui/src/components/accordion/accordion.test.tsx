@@ -54,9 +54,6 @@ describe("Accordion", () => {
       "aria-expanded",
       "true"
     )
-    expect(screen.getByRole("button", { name: "Archived" })).toHaveAttribute(
-      "aria-disabled",
-      "true"
-    )
+    expect(screen.getByRole("button", { name: "Archived" })).toBeDisabled()
   })
 })

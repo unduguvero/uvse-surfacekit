@@ -1,0 +1,11 @@
+/*
+ * Starlight's supported Tailwind v4 integration restores its layout and
+ * component styles alongside precompiled Tailwind-based UI packages.
+ * Keep the library's compiled CSS imported by the MDX page so the
+ * installed-tarball test still validates the published artifact.
+ */
+@layer base, starlight, theme, components, utilities;
+
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

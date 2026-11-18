@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
@@ -40,9 +40,20 @@ describe("Select", () => {
     render(<PlanSelect />)
     const trigger = screen.getByRole("combobox", { name: "Plan" })
     await user.click(trigger)
-    await user.keyboard("{ArrowDown}{Enter}")
-    expect(trigger).toHaveTextContent("enterprise")
-    expect(trigger).toHaveFocus()
+
+    // Base UI opens a focus-managed listbox asynchronously. Wait for the
+    // initially selected option before navigating, otherwise ArrowDown can
+    // run too early and Enter will re-select the default "starter" option.
+    const starter = await screen.findByRole("option", { name: "Starter" })
+    await waitFor(() => expect(starter).toHaveFocus())
+
+    await user.keyboard("{ArrowDown}")
+    const enterprise = screen.getByRole("option", { name: "Enterprise" })
+    await waitFor(() => expect(enterprise).toHaveFocus())
+    await user.keyboard("{Enter}")
+
+    await waitFor(() => expect(trigger).toHaveTextContent("enterprise"))
+    await waitFor(() => expect(trigger).toHaveFocus())
   })
 
   it("composes group labels, separators, and disabled items", async () => {
