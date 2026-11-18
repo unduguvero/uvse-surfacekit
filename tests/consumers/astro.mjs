@@ -157,6 +157,7 @@ async function main() {
 
   const counter = page.getByRole("button", { name: "Count: 0" })
   await counter.waitFor()
+  await counter.scrollIntoViewIfNeeded()
   const hitTest = await counter.evaluate((button) => {
     const bounds = button.getBoundingClientRect()
     const centerX = bounds.left + bounds.width / 2
