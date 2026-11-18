@@ -1,15 +1,17 @@
-# UVSE SurfaceKit release policy
+# UVSE SurfaceKit release checklist
 
-This repository contains the package source and initial test tooling, but **no UVSE release has been authorized or published**.
+There is **no automatically approved publication**. GitHub Actions is intentionally non-blocking because of an unresolved account-level configuration issue.
 
-A publication requires:
+## Local acceptance
 
-1. Passing frozen-lockfile install, contract checks, lint, typecheck, unit tests and package build.
-2. Passing clean installed-tarball Next.js and Vite consumer builds, SSR and hydration.
-3. Passing Storybook interaction, accessibility and visual review; regression snapshots approved by a reviewer.
-4. Dedicated Astro/Starlight React-island consumer validation before any Astro-compatibility claim.
-5. Security dependency review, license and NOTICE verification, and provenance confirmation.
-6. Reviewed version bump, immutable artifact, SHA-256 digest, changelog and rollback instructions.
-7. Explicit human approval to publish and consume in downstream repositories.
+- [ ] `corepack pnpm install --frozen-lockfile` succeeds after any dependency bump
+- [ ] `corepack pnpm contract:check`, `lint`, `typecheck`, component tests and package build pass
+- [ ] Clean Next.js/Vite tarball consumers pass
+- [ ] Storybook static build and browser/accessibility suite pass
+- [ ] Astro/Starlight tarball fixture passes, including SSR/hydration/portals/theme behavior
+- [ ] Check accessibility and keyboard interactions manually at mobile, tablet and desktop widths
+- [ ] Review dependency audit, peer versions and provenance; preserve LICENSE, NOTICE and THIRD_PARTY_NOTICES
+- [ ] Review and freeze the exact package tarball and SHA-256 digest, release notes and rollback instructions
+- [ ] Approve the release and downstream integration explicitly
 
-Do not publish from a feature branch or infer production readiness from a successful archive import. Preserve original third-party notices.
+Do not publish on a feature branch. Avoid editing any other repository during these checks. See `docs/maintenance/verification.md` and `docs/maintenance/dependencies.md`.
