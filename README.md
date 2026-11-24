@@ -3,7 +3,7 @@
 **UVSE SurfaceKit** is the standalone React 19 design-system library for UVSE web interfaces. This repository contains 61 reusable components, 12 application patterns, themes, package distributions, and an interactive Storybook gallery.
 
 - **Package:** `@uvse/surfacekit`
-- **Repository:** `miannilisso/uvse-surfacekit`
+- **Repository:** `unduguvero/uvse-surfacekit`
 - **Stack:** React 19, TypeScript, Tailwind CSS v4, Base UI, Vitest and Storybook
 - **Consumers:** Next.js and Vite verified locally; Astro + Starlight clean-tarball consumer verified locally on 2026-11-18
 - **Boundaries:** Browser React UI only. Authentication, permissions, domain state, and finance are owned by consuming applications; React Native is managed independently.
@@ -12,7 +12,7 @@ All work here is restricted to this repository. No files in `uvse`, `uvse-web` o
 
 ## Requirements
 
-Use Node 24 and the `pnpm` version pinned in `package.json`. Corepack manages the required version.
+Use Node 24.22.3 from `.nvmrc` and pnpm 12.21.0 from `package.json`. Corepack manages the required version; selecting the pin does not change the workstation default.
 
 ```bash
 corepack enable

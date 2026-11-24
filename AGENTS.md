@@ -1,6 +1,6 @@
 # UVSE SurfaceKit repository rules
 
-**Scope:** edit only `miannilisso/uvse-surfacekit` unless a separate user request authorizes downstream work. Do not edit `uvse` or `uvse-web`.
+**Scope:** edit only `unduguvero/uvse-surfacekit` unless a separate user request authorizes downstream work. Do not edit `uvse` or `uvse-web`.
 
 - Preserve Apache-2.0 LICENSE, NOTICE and third-party notices.
 - Use `@uvse/surfacekit` package exports and UVSE-neutral demo content. Do not reintroduce old source branding, demo marketing assets or copied migration notes.
