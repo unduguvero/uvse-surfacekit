@@ -2,9 +2,11 @@ name: SurfaceKit package verification
 on:
   push:
     branches:
+      - develop
+      - staging
       - main
-      - "feat/**"
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
