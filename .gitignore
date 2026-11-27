@@ -76,3 +76,7 @@ next-env.d.ts
 issues.txt
 shadcn.sh
 shadcn-v2.sh
+
+# Local Git worktrees
+
+/.worktrees/
